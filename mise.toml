@@ -1,0 +1,10 @@
+[tools]
+python = "3.13"
+uv = "latest"
+
+[tasks]
+setup = "uv sync --group dev"
+test = "uv run pytest"
+lint = "uv run ruff check ."
+format = "uv run ruff format ."
+build = "uv build"
