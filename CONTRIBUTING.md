@@ -1,29 +1,27 @@
 # Contributing
 
-PathEdit aims to remain a small, dependable Unix utility. Prefer the standard library and avoid introducing runtime dependencies or new configuration files.
+The Edit Series contains independent tools. Keep package runtime requirements and release artifacts independent, and add only active packages to the explicit uv workspace.
 
-## Setup
+## Setup and checks
 
-```bash
-uv sync --group dev
-```
-
-Mise is optional and can install the Python and uv versions from `mise.toml`.
-
-## Checks
+From the repository root, use Python 3.11+ and uv:
 
 ```bash
-uv run pytest
-uv run ruff check .
-uv build
+uv sync --locked --all-packages --group dev
+uv run --locked --all-packages pytest
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv build --package pathedit --no-sources --out-dir dist/pathedit
 ```
 
-Shell configuration tests must use temporary files. Never run integration tests against a contributor's real startup configuration. Pseudo-terminal tests should verify both Bash and Zsh where available.
+Mise is optional. Its tasks wrap the same uv commands.
 
-## Design constraints
+## Project rules
 
-- Preserve PATH order, original spelling, relative entries, and empty components.
-- Never use `eval`, silently normalize paths, or remove entries just because they are missing.
-- Keep the model independent of curses and shell configuration.
-- Keep captured stdout clean in `--emit-path` mode.
-- Do not add P2 platform or feature support to the initial release.
+- Read the active package's `AGENTS.md` before changing it.
+- Preserve native configuration formats and unrelated user content.
+- Test file operations with isolated temporary paths and shell behavior in isolated shells.
+- Keep placeholders documentation-only until a separate implementation is approved.
+- Do not publish packages or create releases without explicit authorization.
+
+See [architecture](docs/architecture.md), [package lifecycle](docs/package-lifecycle.md), and [release guidance](docs/releasing.md).

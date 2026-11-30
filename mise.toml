@@ -3,8 +3,10 @@ python = "3.13"
 uv = "latest"
 
 [tasks]
-setup = "uv sync --group dev"
-test = "uv run pytest"
+setup = "uv sync --all-packages --group dev"
+test = "uv run --all-packages pytest"
 lint = "uv run ruff check ."
 format = "uv run ruff format ."
-build = "uv build"
+build = "uv build --package pathedit --no-sources --out-dir dist/pathedit"
+"test:pathedit" = "uv run --all-packages pytest packages/pathedit/tests"
+"build:pathedit" = "uv build --package pathedit --no-sources --out-dir dist/pathedit"

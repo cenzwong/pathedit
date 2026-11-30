@@ -1,80 +1,61 @@
-# PathEdit
+# The Edit Series
 
-**Your PATH, under your control.**
+**Your system, under your control.**
+Small tools. Full control. No unnecessary complexity.
 
-PathEdit is a lightweight terminal PATH editor for macOS and Linux. Inspect, add, remove, reorder, and deduplicate entries interactively, without maintaining a separate configuration file.
-<img width="1173" height="652" alt="image" src="https://github.com/user-attachments/assets/886da454-a139-4ca0-b13f-bd0ca9b04227" />
+The Edit Series is a collection of independent, local-first utilities for safely editing native system configuration. Each tool has its own implementation, distribution, command, and release cycle. The operating system and its native configuration remain the source of truth.
 
-[View the recorded TUI demo](docs/demo.cast) (captured from the working application).
+## Projects
 
-## Install
+| Project | Status | Purpose |
+| --- | --- | --- |
+| [PathEdit](packages/pathedit/README.md) | Active | Inspect and edit the current shell `PATH` interactively. |
+| [EnvEdit](packages/envedit/README.md) | Planned | Inspect and safely edit environment variables. |
+| [HostEdit](packages/hostedit/README.md) | Planned | Safely inspect and edit hosts file entries. |
+| [SSHEdit](packages/sshedit/README.md) | Planned | Edit SSH client configuration while preserving native semantics. |
+| [AliasEdit](packages/aliasedit/README.md) | Planned | Manage Bash and Zsh aliases. |
+| [CronEdit](packages/cronedit/README.md) | Planned | Review and edit user crontab entries. |
+| [GitEdit](packages/gitedit/README.md) | Planned | Manage Git configuration by local or global scope. |
+| [ConfigEdit](packages/configedit/README.md) | Exploratory | Explore safe editing of structured configuration. |
+
+Only PathEdit is implemented and installable. Other project directories are documentation placeholders, not packages.
+
+## Install PathEdit
+
+From PyPI, when available:
 
 ```bash
 uv tool install pathedit
+# or
+pipx install pathedit
 ```
 
-Or use `pipx install pathedit`. PathEdit requires Python 3.11+ and has no runtime dependencies.
+Install directly from this repository with uv:
 
-## First run
-
-Run `pathedit`. On first use it offers to add a small, managed function to your Bash or Zsh startup file. Review the proposed block before accepting, then open a new terminal or source that file. The function is needed because a child process cannot modify its parent shell's environment.
-
-The editor changes the current shell session when you save. It does not persist PATH unless you choose **P** and confirm the exact configuration change. A persistent PATH snapshot can interact with mise, uv, virtual environments, Conda, and other runtime managers.
-
-## Keys
-
-| Key | Action |
-| --- | --- |
-| ↑ / ↓ | Select entry |
-| A / E / D | Add / edit / delete |
-| K / J | Move selected entry up / down |
-| U | Remove exact duplicates, keeping the first |
-| X | Remove missing directories after confirmation |
-| / / C | Search / clear search |
-| Z / Y | Undo / redo |
-| S | Save for this shell session |
-| P | Save persistently after preview and confirmation |
-| Q / Esc | Cancel |
-| ? | Show key help |
-
-Entry status is shown as text: `OK`, `MISSING`, `DUPLICATE`, `INVALID`, `RELATIVE`, `EMPTY`, or heuristic `DYNAMIC?`.
-
-## CLI
-
-```text
-pathedit list [--json]
-pathedit check [--json]
-pathedit add DIR [--prepend]
-pathedit remove DIR
-pathedit dedupe
-pathedit clean
-pathedit init [--shell bash|zsh] [--rc-file FILE]
-pathedit uninstall [--shell bash|zsh] [--rc-file FILE]
+```bash
+uv tool install "git+https://github.com/cenzwong/the-edit-series.git#subdirectory=packages/pathedit"
+# or
+pipx install "git+https://github.com/cenzwong/the-edit-series.git#subdirectory=packages/pathedit"
 ```
 
-The shell function applies mutating commands to the current shell. Without integration, those commands explain why they cannot update the parent shell. `list` and `check` are read-only.
+The repository rename redirects old GitHub URLs, but it does not preserve the old repository-root package layout. Legacy direct Git installs without `#subdirectory=packages/pathedit` may fail. Existing PyPI installations and historical tags/releases are unaffected.
 
-## Uninstall
-
-Run `pathedit uninstall` to preview and remove the integration block, then `uv tool uninstall pathedit`. Persistent PATH settings are managed separately and require a separate confirmation to remove.
-
-## Compatibility and safety
-
-- Bash and Zsh on macOS and Linux.
-- No telemetry, network calls during PATH editing, daemon, or runtime dependencies.
-- Does not use `eval`, normalize existing paths, or remove missing entries without confirmation.
-- Empty and relative entries are identified; essential system paths and an empty PATH receive a confirmation before applying.
-- `--emit-path` is an internal shell transport option. Its stdout contains only the raw PATH; terminal interaction uses the controlling terminal.
-
-Windows, Fish, and source-aware persistent edits are outside the initial release.
+See the [PathEdit guide](packages/pathedit/README.md) for behavior, safety details, and uninstall instructions.
 
 ## Development
 
+Requirements: Python 3.11+ and [uv](https://docs.astral.sh/uv/). Mise is optional.
+
 ```bash
-uv sync --group dev
-uv run pytest
+uv sync --all-packages --group dev
+uv run --all-packages pytest
 uv run ruff check .
-uv build
+uv run ruff format --check .
+uv build --package pathedit --no-sources --out-dir dist/pathedit
 ```
 
-Mise is optional; `mise run setup`, `mise run test`, `mise run lint`, and `mise run build` provide shortcuts. See [CONTRIBUTING.md](CONTRIBUTING.md), [architecture](docs/architecture.md), and [shell integration](docs/shell-integration.md).
+See [contributing](CONTRIBUTING.md), [design principles](docs/design-principles.md), [architecture](docs/architecture.md), and [package lifecycle](docs/package-lifecycle.md).
+
+## License
+
+The projects are licensed under the MIT License. See [LICENSE](LICENSE) and each active package's license file.

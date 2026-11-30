@@ -1,39 +1,26 @@
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
 [project]
-name = "pathedit"
-version = "0.1.0"
-description = "A lightweight interactive PATH editor"
-readme = "README.md"
+name = "the-edit-series"
+version = "0.0.0"
+description = "Local-first developer utilities for native system configuration"
 requires-python = ">=3.11"
-license = { text = "MIT" }
-authors = [{ name = "PathEdit contributors" }]
 dependencies = []
-classifiers = [
-  "Environment :: Console",
-  "Operating System :: MacOS",
-  "Operating System :: POSIX",
-  "Programming Language :: Python :: 3",
-  "Topic :: System :: Shells",
-]
 
-[project.scripts]
-pathedit = "pathedit.cli:main"
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/pathedit"]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.9"]
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/pathedit"]
-
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["packages/pathedit/tests"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+src = ["packages/pathedit/src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]

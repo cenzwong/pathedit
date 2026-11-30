@@ -407,26 +407,19 @@ class PathEntry:
 
 ```python
 class PathModel:
-    def add(self, value: str, index: int | None = None):
-        ...
+    def add(self, value: str, index: int | None = None): ...
 
-    def remove(self, index: int):
-        ...
+    def remove(self, index: int): ...
 
-    def edit(self, index: int, value: str):
-        ...
+    def edit(self, index: int, value: str): ...
 
-    def move(self, source: int, destination: int):
-        ...
+    def move(self, source: int, destination: int): ...
 
-    def deduplicate(self):
-        ...
+    def deduplicate(self): ...
 
-    def validate(self):
-        ...
+    def validate(self): ...
 
-    def serialize(self) -> str:
-        ...
+    def serialize(self) -> str: ...
 ```
 
 Keep the model small. Do not introduce an ORM, database or unnecessary class hierarchy.
@@ -438,11 +431,7 @@ import os
 
 raw_path = os.environ.get("PATH")
 
-entries = (
-    raw_path.split(os.pathsep)
-    if raw_path is not None
-    else []
-)
+entries = raw_path.split(os.pathsep) if raw_path is not None else []
 ```
 
 An unset PATH and an empty PATH are different states. Preserve that distinction in the model.
