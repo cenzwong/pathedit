@@ -8,7 +8,7 @@ flowchart LR
   F -->|command substitution| C[Python CLI]
   C --> M[PATH model]
   M --> T[Curses editor]
-  T -->|terminal I/O| D[/dev/tty]
+  T -->|terminal I/O| D["/dev/tty"]
   C -->|raw PATH only| F
   F -->|export PATH| S
   C -->|confirmed persistent block| R[Existing rc file]
