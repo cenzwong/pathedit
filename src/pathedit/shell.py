@@ -19,7 +19,9 @@ PERSISTENT_END = "# <<< pathedit persistent PATH <<<"
 def shell_function(shell: str, executable: str, rc_file: str | Path | None = None) -> str:
     if shell not in {"bash", "zsh"}:
         raise ValueError("PathEdit supports Bash and Zsh integration.")
-    exe = shlex.quote(str(Path(executable).resolve()))
+    # Preserve the caller's path spelling; resolving can rewrite valid paths
+    # such as /tmp/... to /private/tmp/... on macOS.
+    exe = shlex.quote(str(executable))
     rc_value = shlex.quote(str(Path(rc_file).expanduser())) if rc_file is not None else "''"
     return f"""{INTEGRATION_START}
 _pathedit_executable={exe}
