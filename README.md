@@ -3,6 +3,7 @@
 **Your PATH, under your control.**
 
 PathEdit is a lightweight terminal PATH editor for macOS and Linux. Inspect, add, remove, reorder, and deduplicate entries interactively, without maintaining a separate configuration file.
+<img width="1173" height="652" alt="image" src="https://github.com/user-attachments/assets/886da454-a139-4ca0-b13f-bd0ca9b04227" />
 
 [View the recorded TUI demo](docs/demo.cast) (captured from the working application).
 
