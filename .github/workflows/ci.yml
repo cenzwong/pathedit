@@ -18,7 +18,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: uv sync --group dev
-      - run: uv run pytest
+      - run: uv sync --locked --all-packages --group dev --python ${{ matrix.python }}
+      - run: uv run --locked --all-packages pytest
       - run: uv run ruff check .
-      - run: uv build
+      - run: uv build --package pathedit --no-sources --out-dir dist/pathedit
+      - run: uv build --package pathedit --sdist --no-sources --out-dir dist/pathedit-sdist
+      - name: Install and smoke-test wheel outside workspace
+        run: |
+          export UV_TOOL_DIR="${{ runner.temp }}/wheel-tools"
+          export UV_TOOL_BIN_DIR="${{ runner.temp }}/wheel-bin"
+          export PATH="$UV_TOOL_BIN_DIR:$PATH"
+          echo "${{ runner.temp }}/wheel-bin" >> "$GITHUB_PATH"
+          uv tool install --from dist/pathedit/*.whl pathedit
+          pathedit --help
+          pathedit list --json
+          pathedit check --json || status=$?
+          if [ "${status:-0}" -gt 1 ]; then exit "$status"; fi
+      - name: Install and smoke-test sdist outside workspace
+        run: |
+          export UV_TOOL_DIR="${{ runner.temp }}/sdist-tools"
+          export UV_TOOL_BIN_DIR="${{ runner.temp }}/sdist-bin"
+          export PATH="$UV_TOOL_BIN_DIR:$PATH"
+          echo "${{ runner.temp }}/sdist-bin" >> "$GITHUB_PATH"
+          uv tool install --from dist/pathedit-sdist/*.tar.gz pathedit
+          pathedit --help
