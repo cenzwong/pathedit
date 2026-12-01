@@ -151,6 +151,7 @@ def test_ctrl_c_restores_terminal_and_preserves_parent_path(tmp_path):
         output.clear()
         os.write(master, b"printf '\\nRESULT:%s\\n' \"$PATH\"\n")
         receive_until(b"RESULT:/bin")
+        receive_until(b"READY> ")
         decoded = output.decode(errors="replace")
         assert "RESULT:/bin" in decoded
         terminal_flags = termios.tcgetattr(master)[3]
