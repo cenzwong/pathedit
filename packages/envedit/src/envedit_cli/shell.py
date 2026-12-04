@@ -22,7 +22,8 @@ def shell_function(shell: str, executable: str, rc_file: str | Path | None = Non
     exe = shlex.quote(str(executable))
     rc = shlex.quote(str(Path(rc_file).expanduser())) if rc_file is not None else "''"
     apply_loop = _bash_apply_loop() if shell == "bash" else _zsh_apply_loop()
-    shell_setup = "    emulate -L zsh\n" if shell == "zsh" else ""
+    # Keep the process-substitution TUI in the foreground terminal process group.
+    shell_setup = "    emulate -L zsh\n    unsetopt monitor\n" if shell == "zsh" else ""
     return f"""{INTEGRATION_START}
 envedit() {{
 {shell_setup}    case "${{1-}}" in

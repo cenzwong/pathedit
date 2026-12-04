@@ -41,6 +41,7 @@ def test_shell_function_quotes_paths_and_uses_nul_safe_protocol_without_eval():
 def test_shell_function_emits_zsh_array_convention():
     block = shell_function("zsh", "/usr/bin/envedit", "/tmp/.zshrc")
     assert "emulate -L zsh" in block
+    assert "unsetopt monitor" in block
     assert "__ENVEDIT_INTERNAL_I=1" in block
     assert "__ENVEDIT_INTERNAL_J>=1" in block
 
