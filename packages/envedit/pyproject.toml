@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "envedit-cli"
+version = "0.1.0"
+description = "Inspect and safely edit exported environment variables in the current shell"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "The Edit Series contributors" }]
+dependencies = []
+classifiers = [
+  "Environment :: Console",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Shells",
+]
+
+[project.scripts]
+envedit = "envedit_cli.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cenzwong/the-edit-series/tree/main/packages/envedit"
+Repository = "https://github.com/cenzwong/the-edit-series"
+Issues = "https://github.com/cenzwong/the-edit-series/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/envedit_cli"]

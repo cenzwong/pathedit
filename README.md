@@ -10,7 +10,7 @@ The Edit Series is a collection of independent, local-first utilities for safely
 | Project | Status | Purpose |
 | --- | --- | --- |
 | [PathEdit](packages/pathedit/README.md) | Active | Inspect and edit the current shell `PATH` interactively. |
-| [EnvEdit](packages/envedit/README.md) | Planned | Inspect and safely edit environment variables. |
+| [EnvEdit](packages/envedit/README.md) | Implemented, unpublished | Inspect and safely edit exported environment variables in the current shell. |
 | [HostEdit](packages/hostedit/README.md) | Planned | Safely inspect and edit hosts file entries. |
 | [SSHEdit](packages/sshedit/README.md) | Planned | Edit SSH client configuration while preserving native semantics. |
 | [AliasEdit](packages/aliasedit/README.md) | Planned | Manage Bash and Zsh aliases. |
@@ -18,7 +18,7 @@ The Edit Series is a collection of independent, local-first utilities for safely
 | [GitEdit](packages/gitedit/README.md) | Planned | Manage Git configuration by local or global scope. |
 | [ConfigEdit](packages/configedit/README.md) | Exploratory | Explore safe editing of structured configuration. |
 
-Only PathEdit is implemented and installable. Other project directories are documentation placeholders, not packages.
+PathEdit and EnvEdit are implemented as independent workspace packages. PathEdit is published; EnvEdit is not yet published. Other project directories remain documentation placeholders, not packages.
 
 ## Install PathEdit
 
@@ -54,6 +54,7 @@ uv run --all-packages pytest
 uv run ruff check .
 uv run ruff format --check .
 uv build --package pathedit --no-sources --out-dir dist/pathedit
+uv build --package envedit-cli --no-sources --out-dir dist/envedit
 ```
 
 See [contributing](CONTRIBUTING.md), [project context](PROJECT.md), [design principles](docs/design-principles.md), [architecture](docs/architecture.md), and [package lifecycle](docs/package-lifecycle.md).
