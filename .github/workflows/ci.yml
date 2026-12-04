@@ -19,10 +19,14 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: uv sync --locked --all-packages --group dev --python ${{ matrix.python }}
-      - run: uv run --locked --all-packages pytest
-      - run: uv run ruff check .
+      - run: uv run --locked --python ${{ matrix.python }} --all-packages pytest
+      - run: uv run --python ${{ matrix.python }} ruff check .
       - run: uv build --package pathedit --no-sources --out-dir dist/pathedit
       - run: uv build --package pathedit --sdist --no-sources --out-dir dist/pathedit-sdist
+      - run: uv build --package envedit-cli --no-sources --out-dir dist/envedit
+      - run: uv build --package envedit-cli --sdist --no-sources --out-dir dist/envedit-sdist
+      - run: uv build --package hostedit-cli --no-sources --out-dir dist/hostedit
+      - run: uv build --package hostedit-cli --sdist --no-sources --out-dir dist/hostedit-sdist
       - name: Install and smoke-test wheel outside workspace
         run: |
           export UV_TOOL_DIR="${{ runner.temp }}/wheel-tools"
@@ -42,3 +46,42 @@ jobs:
           echo "${{ runner.temp }}/sdist-bin" >> "$GITHUB_PATH"
           uv tool install --from dist/pathedit-sdist/*.tar.gz pathedit
           pathedit --help
+      - name: Install and smoke-test EnvEdit wheel outside workspace
+        run: |
+          export UV_TOOL_DIR="${{ runner.temp }}/envedit-wheel-tools"
+          export UV_TOOL_BIN_DIR="${{ runner.temp }}/envedit-wheel-bin"
+          export PATH="$UV_TOOL_BIN_DIR:$PATH"
+          echo "${{ runner.temp }}/envedit-wheel-bin" >> "$GITHUB_PATH"
+          uv tool install --from dist/envedit/*.whl envedit-cli
+          envedit --help
+          env -i PATH="$PATH" HOME="$HOME" envedit list --json
+      - name: Install and smoke-test EnvEdit sdist outside workspace
+        run: |
+          export UV_TOOL_DIR="${{ runner.temp }}/envedit-sdist-tools"
+          export UV_TOOL_BIN_DIR="${{ runner.temp }}/envedit-sdist-bin"
+          export PATH="$UV_TOOL_BIN_DIR:$PATH"
+          echo "${{ runner.temp }}/envedit-sdist-bin" >> "$GITHUB_PATH"
+          uv tool install --from dist/envedit-sdist/*.tar.gz envedit-cli
+          envedit --help
+      - name: Install and smoke-test HostEdit wheel outside workspace
+        run: |
+          export UV_TOOL_DIR="${{ runner.temp }}/hostedit-wheel-tools"
+          export UV_TOOL_BIN_DIR="${{ runner.temp }}/hostedit-wheel-bin"
+          export PATH="$UV_TOOL_BIN_DIR:$PATH"
+          echo "${{ runner.temp }}/hostedit-wheel-bin" >> "$GITHUB_PATH"
+          uv tool install --from dist/hostedit/*.whl hostedit-cli
+          hostedit --help
+          fixture="${{ runner.temp }}/hostedit-wheel-hosts"
+          printf '127.0.0.1 localhost\n' > "$fixture"
+          hostedit --file "$fixture" list --json
+      - name: Install and smoke-test HostEdit sdist outside workspace
+        run: |
+          export UV_TOOL_DIR="${{ runner.temp }}/hostedit-sdist-tools"
+          export UV_TOOL_BIN_DIR="${{ runner.temp }}/hostedit-sdist-bin"
+          export PATH="$UV_TOOL_BIN_DIR:$PATH"
+          echo "${{ runner.temp }}/hostedit-sdist-bin" >> "$GITHUB_PATH"
+          uv tool install --from dist/hostedit-sdist/*.tar.gz hostedit-cli
+          hostedit --help
+          fixture="${{ runner.temp }}/hostedit-sdist-hosts"
+          printf '127.0.0.1 localhost\n' > "$fixture"
+          hostedit --file "$fixture" list --json
