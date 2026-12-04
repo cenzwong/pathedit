@@ -20,6 +20,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: uv sync --locked --all-packages --group dev --python ${{ matrix.python }}
       - run: uv run --locked --python ${{ matrix.python }} --all-packages pytest
+        env:
+          ENVEDIT_TRACE_ZSH: '1'
       - run: uv run --python ${{ matrix.python }} ruff check .
       - run: uv build --package pathedit --no-sources --out-dir dist/pathedit
       - run: uv build --package pathedit --sdist --no-sources --out-dir dist/pathedit-sdist

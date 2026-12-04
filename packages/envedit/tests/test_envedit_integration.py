@@ -44,9 +44,12 @@ def _read_until(master: int, output: bytearray, token: bytes, deadline: float) -
                 break
             raise
     if token not in output:
+        diagnostic = output.decode(errors="replace")
+        if len(diagnostic) > 6000:
+            diagnostic = diagnostic[-6000:]
         pytest.fail(
             f"did not see {token!r} before the terminal integration timeout; "
-            f"terminal output was {output.decode(errors='replace')!r}"
+            f"terminal output tail was {diagnostic!r}"
         )
 
 
@@ -81,6 +84,8 @@ def _run_interactive_shell(
         child_env = env.copy()
         child_env.update({"TERM": "xterm-256color", "PATH": "/usr/bin:/bin", "SHELL": executable})
         flags = ["--noprofile", "--norc", "-i"] if shell == "bash" else ["-f", "-i"]
+        if shell == "zsh" and os.environ.get("ENVEDIT_TRACE_ZSH") == "1":
+            flags.append("-x")
         os.execve(executable, [executable, *flags, "-c", script], child_env)
 
     output = bytearray()
