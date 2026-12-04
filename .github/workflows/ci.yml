@@ -25,6 +25,8 @@ jobs:
       - run: uv build --package pathedit --sdist --no-sources --out-dir dist/pathedit-sdist
       - run: uv build --package envedit-cli --no-sources --out-dir dist/envedit
       - run: uv build --package envedit-cli --sdist --no-sources --out-dir dist/envedit-sdist
+      - run: uv build --package hostedit-cli --no-sources --out-dir dist/hostedit
+      - run: uv build --package hostedit-cli --sdist --no-sources --out-dir dist/hostedit-sdist
       - name: Install and smoke-test wheel outside workspace
         run: |
           export UV_TOOL_DIR="${{ runner.temp }}/wheel-tools"
@@ -61,3 +63,25 @@ jobs:
           echo "${{ runner.temp }}/envedit-sdist-bin" >> "$GITHUB_PATH"
           uv tool install --from dist/envedit-sdist/*.tar.gz envedit-cli
           envedit --help
+      - name: Install and smoke-test HostEdit wheel outside workspace
+        run: |
+          export UV_TOOL_DIR="${{ runner.temp }}/hostedit-wheel-tools"
+          export UV_TOOL_BIN_DIR="${{ runner.temp }}/hostedit-wheel-bin"
+          export PATH="$UV_TOOL_BIN_DIR:$PATH"
+          echo "${{ runner.temp }}/hostedit-wheel-bin" >> "$GITHUB_PATH"
+          uv tool install --from dist/hostedit/*.whl hostedit-cli
+          hostedit --help
+          fixture="${{ runner.temp }}/hostedit-wheel-hosts"
+          printf '127.0.0.1 localhost\n' > "$fixture"
+          hostedit --file "$fixture" list --json
+      - name: Install and smoke-test HostEdit sdist outside workspace
+        run: |
+          export UV_TOOL_DIR="${{ runner.temp }}/hostedit-sdist-tools"
+          export UV_TOOL_BIN_DIR="${{ runner.temp }}/hostedit-sdist-bin"
+          export PATH="$UV_TOOL_BIN_DIR:$PATH"
+          echo "${{ runner.temp }}/hostedit-sdist-bin" >> "$GITHUB_PATH"
+          uv tool install --from dist/hostedit-sdist/*.tar.gz hostedit-cli
+          hostedit --help
+          fixture="${{ runner.temp }}/hostedit-sdist-hosts"
+          printf '127.0.0.1 localhost\n' > "$fixture"
+          hostedit --file "$fixture" list --json

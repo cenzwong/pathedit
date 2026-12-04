@@ -11,14 +11,14 @@ The Edit Series is a collection of independent, local-first utilities for safely
 | --- | --- | --- |
 | [PathEdit](packages/pathedit/README.md) | Active | Inspect and edit the current shell `PATH` interactively. |
 | [EnvEdit](packages/envedit/README.md) | Implemented, unpublished | Inspect and safely edit exported environment variables in the current shell. |
-| [HostEdit](packages/hostedit/README.md) | Planned | Safely inspect and edit hosts file entries. |
+| [HostEdit](packages/hostedit/README.md) | Implemented, unpublished | Safely inspect and edit hosts file entries. |
 | [SSHEdit](packages/sshedit/README.md) | Planned | Edit SSH client configuration while preserving native semantics. |
 | [AliasEdit](packages/aliasedit/README.md) | Planned | Manage Bash and Zsh aliases. |
 | [CronEdit](packages/cronedit/README.md) | Planned | Review and edit user crontab entries. |
 | [GitEdit](packages/gitedit/README.md) | Planned | Manage Git configuration by local or global scope. |
 | [ConfigEdit](packages/configedit/README.md) | Exploratory | Explore safe editing of structured configuration. |
 
-PathEdit and EnvEdit are implemented as independent workspace packages. PathEdit is published; EnvEdit is not yet published. Other project directories remain documentation placeholders, not packages.
+PathEdit, EnvEdit, and HostEdit are implemented as independent workspace packages. PathEdit is published; EnvEdit and HostEdit are not yet published. Other project directories remain documentation placeholders, not packages.
 
 ## Install PathEdit
 
@@ -55,6 +55,7 @@ uv run ruff check .
 uv run ruff format --check .
 uv build --package pathedit --no-sources --out-dir dist/pathedit
 uv build --package envedit-cli --no-sources --out-dir dist/envedit
+uv build --package hostedit-cli --no-sources --out-dir dist/hostedit
 ```
 
 See [contributing](CONTRIBUTING.md), [project context](PROJECT.md), [design principles](docs/design-principles.md), [architecture](docs/architecture.md), and [package lifecycle](docs/package-lifecycle.md).

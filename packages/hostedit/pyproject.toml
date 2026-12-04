@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hostedit-cli"
+version = "0.1.0"
+description = "Inspect and safely edit native hosts-file entries"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "The Edit Series contributors" }]
+dependencies = []
+classifiers = [
+  "Environment :: Console",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Networking",
+]
+
+[project.scripts]
+hostedit = "hostedit_cli.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cenzwong/the-edit-series/tree/main/packages/hostedit"
+Repository = "https://github.com/cenzwong/the-edit-series"
+Issues = "https://github.com/cenzwong/the-edit-series/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hostedit_cli"]

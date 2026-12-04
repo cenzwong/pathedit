@@ -5,6 +5,7 @@ requires-python = ">=3.11"
 [manifest]
 members = [
     "envedit-cli",
+    "hostedit-cli",
     "pathedit",
     "the-edit-series",
 ]
@@ -22,6 +23,11 @@ wheels = [
 name = "envedit-cli"
 version = "0.1.0"
 source = { editable = "packages/envedit" }
+
+[[package]]
+name = "hostedit-cli"
+version = "0.1.0"
+source = { editable = "packages/hostedit" }
 
 [[package]]
 name = "iniconfig"
