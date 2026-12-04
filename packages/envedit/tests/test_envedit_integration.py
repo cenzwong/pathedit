@@ -23,9 +23,17 @@ def _launcher(tmp_path: Path) -> Path:
     launcher.write_text(
         f"#!{sys.executable}\n"
         "import sys\n"
+        "import os\n"
+        "if os.environ.get('ENVEDIT_TRACE_ZSH') == '1':\n"
+        "    import faulthandler\n"
+        "    os.write(2, b'ENVEDIT_LAUNCHER_STARTED\\n')\n"
+        "    faulthandler.dump_traceback_later(3)\n"
         f"sys.path.insert(0, {str(source_root)!r})\n"
         "from envedit_cli.cli import main\n"
-        "raise SystemExit(main())\n",
+        "status = main()\n"
+        "if os.environ.get('ENVEDIT_TRACE_ZSH') == '1':\n"
+        "    faulthandler.cancel_dump_traceback_later()\n"
+        "raise SystemExit(status)\n",
         encoding="utf-8",
     )
     launcher.chmod(0o700)
@@ -86,6 +94,7 @@ def _run_interactive_shell(
         flags = ["--noprofile", "--norc", "-i"] if shell == "bash" else ["-f", "-i"]
         if shell == "zsh" and os.environ.get("ENVEDIT_TRACE_ZSH") == "1":
             flags.append("-x")
+            child_env["ENVEDIT_TRACE_ZSH"] = "1"
         os.execve(executable, [executable, *flags, "-c", script], child_env)
 
     output = bytearray()
