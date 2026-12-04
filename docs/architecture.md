@@ -14,4 +14,8 @@ flowchart TD
 
 The uv workspace explicitly includes only `packages/pathedit`. Planned directories have no `pyproject.toml`, source, or executable. Shared tooling does not create a shared runtime framework: each utility remains independently installable and versioned.
 
+## Engineering control plane
+
+GitHub Issues represent work orders, and the appropriate native GitHub Project represents execution state. Product context and durable decisions remain in repository documentation; implementation history remains in Git. Do not maintain a parallel file-based task board. See [ADR-0001](decisions/ADR-0001-native-project-management.md).
+
 See [design principles](design-principles.md) and [package lifecycle](package-lifecycle.md).

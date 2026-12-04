@@ -42,6 +42,8 @@ The repository rename redirects old GitHub URLs, but it does not preserve the ol
 
 See the [PathEdit guide](packages/pathedit/README.md) for behavior, safety details, and uninstall instructions.
 
+See [project context](PROJECT.md) for the repository's scope and engineering constraints.
+
 ## Development
 
 Requirements: Python 3.11+ and [uv](https://docs.astral.sh/uv/). Mise is optional.
@@ -54,7 +56,7 @@ uv run ruff format --check .
 uv build --package pathedit --no-sources --out-dir dist/pathedit
 ```
 
-See [contributing](CONTRIBUTING.md), [design principles](docs/design-principles.md), [architecture](docs/architecture.md), and [package lifecycle](docs/package-lifecycle.md).
+See [contributing](CONTRIBUTING.md), [project context](PROJECT.md), [design principles](docs/design-principles.md), [architecture](docs/architecture.md), and [package lifecycle](docs/package-lifecycle.md).
 
 ## License
 
