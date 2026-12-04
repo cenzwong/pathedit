@@ -44,7 +44,10 @@ def _read_until(master: int, output: bytearray, token: bytes, deadline: float) -
                 break
             raise
     if token not in output:
-        pytest.fail(f"did not see {token!r} before the terminal integration timeout")
+        pytest.fail(
+            f"did not see {token!r} before the terminal integration timeout; "
+            f"terminal output was {output.decode(errors='replace')!r}"
+        )
 
 
 def _read_result(master: int, output: bytearray, deadline: float) -> bytes:
@@ -76,7 +79,7 @@ def _run_interactive_shell(
     pid, master = pty.fork()
     if pid == 0:
         child_env = env.copy()
-        child_env.update({"TERM": "xterm-256color", "PATH": "/usr/bin:/bin"})
+        child_env.update({"TERM": "xterm-256color", "PATH": "/usr/bin:/bin", "SHELL": executable})
         flags = ["--noprofile", "--norc", "-i"] if shell == "bash" else ["-f", "-i"]
         os.execve(executable, [executable, *flags, "-c", script], child_env)
 
@@ -281,7 +284,7 @@ def test_bash_rolls_back_earlier_assignments_when_a_readonly_update_fails(tmp_pa
         "from envedit_cli.protocol import write_result\n"
         "write_result(1, [\n"
         "    EnvironmentChange('VALUE', os.environ.get('VALUE'), 'after'),\n"
-        "    EnvironmentChange('BASHOPTS', 'readonly', None),\n"
+        "    EnvironmentChange('READONLY_TARGET', 'readonly', None),\n"
         "])\n",
         encoding="utf-8",
     )
@@ -289,7 +292,8 @@ def test_bash_rolls_back_earlier_assignments_when_a_readonly_update_fails(tmp_pa
     config = tmp_path / "integration.rc"
     config.write_text(shell_function("bash", launcher, config) + "\n", encoding="utf-8")
     script = (
-        f"source {shlex.quote(str(config))}; export VALUE=before; envedit; printf '%s' \"$VALUE\""
+        f"source {shlex.quote(str(config))}; export VALUE=before; "
+        "readonly READONLY_TARGET=readonly; envedit; printf '%s' \"$VALUE\""
     )
     result = subprocess.run(
         ["bash", "--noprofile", "--norc", "-c", script],

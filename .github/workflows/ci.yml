@@ -19,8 +19,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: uv sync --locked --all-packages --group dev --python ${{ matrix.python }}
-      - run: uv run --locked --all-packages pytest
-      - run: uv run ruff check .
+      - run: uv run --locked --python ${{ matrix.python }} --all-packages pytest
+      - run: uv run --python ${{ matrix.python }} ruff check .
       - run: uv build --package pathedit --no-sources --out-dir dist/pathedit
       - run: uv build --package pathedit --sdist --no-sources --out-dir dist/pathedit-sdist
       - run: uv build --package envedit-cli --no-sources --out-dir dist/envedit
